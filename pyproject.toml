@@ -1,34 +1,49 @@
-[tool.poetry]
+[project]
 name = "dash-to-vtt"
 version = "0.1.0"
 description = "Creates a vtt subtitile file from dash files"
-authors = ["Mikeprod"]
-license = "MIT"
+authors = [{ name = "Mikeprod" }]
+requires-python = ">=3.9,<4"
 readme = "README.md"
-packages = [{include = "src"}]
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "tqdm>=4.66.2,<5",
+    "click>=8.1.8,<9",
+]
 
-[tool.poetry.dependencies]
-python = "^3.9"
-tqdm = "^4.66.2"
-click = "^8.1.8"
-
-[tool.poetry.group.dev.dependencies]
-pre-commit = "^3.2.2"
-naming = "^0.7.0"
-ruff = "^0.9.5"
-
-
-[tool.poetry.group.test.dependencies]
-pytest = "^8.1.1"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry.scripts]
+[project.scripts]
 dashvtt = "src.cli:main"
 dash_dl = "src.download:download"
 dash_convert = "src.create_vtt_subs:create_vtt"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=3.2.2,<4",
+    "naming>=0.7.0,<0.8",
+    "ruff>=0.9.5,<0.10",
+]
+test = ["pytest>=8.1.1,<9"]
+
+[tool.uv]
+default-groups = "all"
+
+[tool.uv.build-backend]
+module-name = ["src"]
+module-root = ""
+namespace = true
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
 
 [tool.ruff]
 # Exclude a variety of commonly ignored directories.
